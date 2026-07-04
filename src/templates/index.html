@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prognoza Pogody</title>
+    <link rel="stylesheet" href="./static/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div class="weather-app">
+        <header class="top-bar">
+            <div class="search-container">
+                <input type="text" id="cityInput" placeholder="Wyszukaj miasto..." onkeypress="handleKeyPress(event)">
+                <button onclick="getWeather()" class="btn-search">Szukaj</button>
+            </div>
+            <button onclick="triggerAISuggestion()" class="btn-ai">
+                <i data-lucide="sparkles"></i> Zapytaj AI o pogode w tym miejscu
+            </button>
+        </header>
+
+        <div id="aiResponseBlock" class="ai-response-box hidden">
+            <div class="ai-title"><i data-lucide="bot"></i> Analiza Asystenta AI:</div>
+            <p id="aiResponseText"></p>
+        </div>
+
+        <main class="table-container">
+            <table class="weather-table">
+                <thead>
+                    <tr>
+                        <th class="th-place">Miejsce</th>
+                        <th>Dzisiaj</th>
+                        <th>Jutro</th>
+                        <th>Pojutrze</th>
+                    </tr>
+                </thead>
+                <tbody id="weatherTableBody"></tbody>
+            </table>
+            <div id="plot-container">
+                <img id="weather-plot" alt="Historyczne dane pogodowe" class="weather-plot-hidden">
+            </div>
+        </main>
+    </div>
+
+    <script src="./static/js/script.js"></script>
+</body>
+</html>

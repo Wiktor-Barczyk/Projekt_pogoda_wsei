@@ -1,0 +1,2 @@
+GROQ_API_KEY =Tu_wpisz_klucz_API
+GOOGLE_WEATHER_API_KEY=Tu_wpisz_klucz_API
